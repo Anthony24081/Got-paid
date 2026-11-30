@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>Got Paid — My List</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #090b0f;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #1b2432 0%, #10151d 42%, #090b0f 100%);
+      position: relative;
+      padding-bottom: 32px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px 10px;
+      background: linear-gradient(180deg, rgba(16, 21, 29, 0.92), rgba(16, 21, 29, 0));
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .source-label {
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .source-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.02em;
+    }
+
+    .source-main {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-wrap {
+      padding: 4px 18px 14px;
+    }
+
+    .artwork {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(145deg, #22c55e, #0f766e 55%, #111827 100%);
+    }
+
+    .art-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      align-self: flex-start;
+      gap: 10px;
+    }
+
+    .art-center {
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .art-word {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .art-sub {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+    }
+
+    .art-footer-pill {
+      align-self: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(0, 0, 0, 0.38);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .controls-panel {
+      padding: 6px 20px 0;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mini-art {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #07130c;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .track-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #22c55e;
+      color: #07130c;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-btn.saved-off {
+      background: transparent;
+      color: #9ca3af;
+      border: 1.5px solid #6b7280;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ffffff;
+      cursor: pointer;
+      height: 5px;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .transport {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 18px;
+      padding: 0 4px;
+    }
+
+    .sec-btn {
+      background: none;
+      border: none;
+      color: #d1d5db;
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 999px;
+    }
+
+    .sec-btn.active {
+      color: #22c55e;
+    }
+
+    .play-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.45);
+    }
+
+    .play-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #4b5563, #111827 75%);
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+
+    .mini-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vol-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 140px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .drawer {
+      background: #141923;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .drawer-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #d1d5db;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #0c0f16;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #22c55e;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .queue-item {
+      width: 100%;
+      background: #0c0f16;
+      color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .queue-item.active {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .q-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .q-sub {
+      font-size: 0.74rem;
+      color: #9ca3af;
+    }
+
+    .q-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #22c55e;
+    }
+
+    .err {
+      color: #f87171;
+      font-size: 0.8rem;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-header">
+      <button id="cycleTrackTop" class="header-btn" type="button" title="Previous track">⌄</button>
+      <div class="source-label">
+        <div class="source-sub">Playing from Playlist</div>
+        <div class="source-main">My list</div>
+      </div>
+      <button id="jumpQueueBtn" class="header-btn" type="button" title="Jump to playlist">⋮</button>
+    </div>
+
+    <div class="hero-wrap">
+      <div id="artwork" class="artwork">
+        <div class="art-top">
+          <span id="artTag">AFROBEATS</span>
+          <span id="trackNum">1 / 5</span>
+        </div>
+        <div class="art-center">
+          <div id="artWord" class="art-word">OH NO</div>
+          <div id="artSub" class="art-sub">Rema • My List</div>
+        </div>
+        <div id="artMood" class="art-footer-pill">HIGH ENERGY • MY LIST</div>
+      </div>
+    </div>
+
+    <div class="controls-panel">
+      <div class="meta-row">
+        <div id="miniArt" class="mini-art">RM</div>
+        <div class="track-info">
+          <div id="trackTitle" class="track-title">Oh No</div>
+          <div id="trackArtist" class="track-artist">Rema</div>
+        </div>
+        <button id="saveToggleBtn" class="check-btn" type="button" title="Saved in list">✓</button>
+      </div>
+
+      <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek position" />
+      <div class="time-row">
+        <span id="cur">0:00</span>
+        <span id="dur">0:00</span>
+      </div>
+
+      <div class="transport">
+        <button id="shuffleBtn" class="sec-btn" type="button" title="Shuffle">⇄</button>
+        <button id="prevBtn" class="sec-btn" type="button" title="Previous">⏮</button>
+        <button id="playBtn" class="play-ring" type="button" title="Play / Pause">
+          <span id="playIcon" class="play-core">▶</span>
+        </button>
+        <button id="nextBtn" class="sec-btn" type="button" title="Next">⏭</button>
+        <button id="loopBtn" class="sec-btn" type="button" title="Loop">↻</button>
+      </div>
+
+      <div class="action-strip">
+        <button id="speedBtn" class="mini-pill" type="button">1x</button>
+        <div class="vol-box">
+          <span>Vol</span>
+          <input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+        </div>
+        <a id="downloadLink" class="mini-pill" href="Rema-Oh-No-(JustNaija.com).mp3" download>⬇ Save</a>
+      </div>
+
+      <audio id="audio" preload="metadata">
+        <source id="audioSource" src="Rema-Oh-No-(JustNaija.com).mp3" type="audio/mpeg" />
+      </audio>
+
+      <div id="playlistDrawer" class="drawer">
+        <div class="drawer-title">
+          <span>My List Queue</span>
+          <span id="queueCount">5 tracks</span>
+        </div>
+        <input id="search" class="search-input" type="search" placeholder="Search title or artist..." />
+        <div id="list" class="queue-list"></div>
+        <div id="err" class="err"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tracks = [
+      {
+        title: "Oh No",
+        artist: "Rema",
+        src: "Rema-Oh-No-(JustNaija.com).mp3",
+        mime: "audio/mpeg",
+        tag: "AFROBEATS",
+        mood: "HIGH ENERGY • MY LIST",
+        gradient: "linear-gradient(145deg, #22c55e, #0f766e 55%, #111827 100%)",
+        badge: "RM"
+      },
+      {
+        title: "Mentally",
+        artist: "Asake",
+        src: "Asake-Mentally-(JustNaija.com).mp3",
+        mime: "audio/mpeg",
+        tag: "WORK OF ART",
+        mood: "STREET ANTHEM • MY LIST",
+        gradient: "linear-gradient(145deg, #ef4444, #991b1b 55%, #111827 100%)",
+        badge: "AK"
+      },
+      {
+        title: "BACK 2 U",
+        artist: "Seyi Vibez",
+        src: "Seyi-Vibez-BACK-2-U-(JustNaija.com).mp3",
+        mime: "audio/mpeg",
+        tag: "VIBES",
+        mood: "LATE NIGHT • MY LIST",
+        gradient: "linear-gradient(145deg, #38bdf8, #1d4ed8 55%, #0f172a 100%)",
+        badge: "SV"
+      },
+      {
+        title: "Audio Clip WA0081",
+        artist: "Saved Audio",
+        src: "AUD-20261105-WA0081.mp3",
+        mime: "audio/mpeg",
+        tag: "AUDIO CLIP",
+        mood: "SAVED CLIP • MY LIST",
+        gradient: "linear-gradient(145deg, #a855f7, #6d28d9 55%, #090b0f 100%)",
+        badge: "WA"
+      },
+      {
+        title: "M4A Recording",
+        artist: "Local Audio",
+        src: "56388863.m4a",
+        mime: "audio/mp4",
+        tag: "M4A TRACK",
+        mood: "VOICE / M4A • MY LIST",
+        gradient: "linear-gradient(145deg, #f59e0b, #be123c 55%, #18181b 100%)",
+        badge: "M4"
+      }
+    ];
+
+    const speeds = [1, 1.25, 1.5, 0.75];
+
+    const audio = document.getElementById("audio");
+    const audioSource = document.getElementById("audioSource");
+    const artwork = document.getElementById("artwork");
+    const artTag = document.getElementById("artTag");
+    const trackNum = document.getElementById("trackNum");
+    const artWord = document.getElementById("artWord");
+    const artSub = document.getElementById("artSub");
+    const artMood = document.getElementById("artMood");
+    const miniArt = document.getElementById("miniArt");
+    const trackTitle = document.getElementById("trackTitle");
+    const trackArtist = document.getElementById("trackArtist");
+    const saveToggleBtn = document.getElementById("saveToggleBtn");
+    const seek = document.getElementById("seek");
+    const curEl = document.getElementById("cur");
+    const durEl = document.getElementById("dur");
+    const playBtn = document.getElementById("playBtn");
+    const playIcon = document.getElementById("playIcon");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const cycleTrackTop = document.getElementById("cycleTrackTop");
+    const jumpQueueBtn = document.getElementById("jumpQueueBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const loopBtn = document.getElementById("loopBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const vol = document.getElementById("vol");
+    const downloadLink = document.getElementById("downloadLink");
+    const search = document.getElementById("search");
+    const listEl = document.getElementById("list");
+    const queueCount = document.getElementById("queueCount");
+    const playlistDrawer = document.getElementById("playlistDrawer");
+    const errEl = document.getElementById("err");
+
+    let idx = 0;
+    let shuffle = false;
+    let loop = localStorage.getItem("gotpaid_loop") === "1";
+    let speedIdx = Number(localStorage.getItem("gotpaid_speed_idx") || 0);
+    if (speedIdx < 0 || speedIdx >= speeds.length) speedIdx = 0;
+
+    function fmt(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function renderList() {
+      const q = search.value.trim().toLowerCase();
+      listEl.innerHTML = "";
+      let shown = 0;
+
+      tracks.forEach((t, i) => {
+        if (q && !t.title.toLowerCase().includes(q) && !t.artist.toLowerCase().includes(q)) return;
+        shown++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "queue-item" + (i === idx ? " active" : "");
+        btn.innerHTML = `
+          <div>
+            <div class="q-title">${i + 1}. ${t.title}</div>
+            <div class="q-sub">${t.artist}</div>
+          </div>
+          <span class="q-badge">${i === idx ? "NOW PLAYING" : ""}</span>
+        `;
+        btn.onclick = () => loadTrack(i, true);
+        listEl.appendChild(btn);
+      });
+
+      queueCount.textContent = shown + (shown === 1 ? " track" : " tracks");
+
+      if (shown === 0) {
+        listEl.innerHTML = '<div class="q-sub">No tracks match your search.</div>';
+      }
+    }
+
+    async function loadTrack(i, autoPlay) {
+      idx = (i + tracks.length) % tracks.length;
+      errEl.textContent = "";
+      const t = tracks[idx];
+
+      artwork.style.background = t.gradient;
+      artTag.textContent = t.tag;
+      trackNum.textContent = (idx + 1) + " / " + tracks.length;
+      artWord.textContent = t.title.toUpperCase();
+      artSub.textContent = t.artist + " • My List";
+      artMood.textContent = t.mood;
+
+      miniArt.textContent = t.badge;
+      trackTitle.textContent = t.title;
+      trackArtist.textContent = t.artist;
+      downloadLink.href = t.src;
+      downloadLink.setAttribute("download", t.src);
+
+      seek.value = 0;
+      curEl.textContent = "0:00";
+      durEl.textContent = "0:00";
+
+      audio.muted = false;
+      audioSource.src = t.src;
+      audioSource.type = t.mime;
+      audio.src = t.src;
+      audio.load();
+      renderList();
+
+      if (autoPlay) {
+        try { await audio.play(); }
+        catch (e) { errEl.textContent = "Could not play " + t.src; }
+      }
+    }
+
+    function nextIndex() {
+      if (shuffle && tracks.length > 1) {
+        let n = idx;
+        while (n === idx) n = Math.floor(Math.random() * tracks.length);
+        return n;
+      }
+      return (idx + 1) % tracks.length;
+    }
+
+    playBtn.onclick = async () => {
+      errEl.textContent = "";
+      audio.muted = false;
+      if (audio.volume === 0) {
+        audio.volume = 1;
+        vol.value = 1;
+      }
+      try {
+        if (audio.paused) await audio.play();
+        else audio.pause();
+      } catch (e) {
+        errEl.textContent = "Playback error on " + tracks[idx].src;
+      }
+    };
+
+    prevBtn.onclick = () => loadTrack(idx - 1, !audio.paused);
+    cycleTrackTop.onclick = () => loadTrack(idx - 1, !audio.paused);
+    nextBtn.onclick = () => loadTrack(nextIndex(), !audio.paused);
+
+    jumpQueueBtn.onclick = () => {
+      playlistDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      search.focus();
+    };
+
+    saveToggleBtn.onclick = () => {
+      saveToggleBtn.classList.toggle("saved-off");
+      const off = saveToggleBtn.classList.contains("saved-off");
+      saveToggleBtn.textContent = off ? "+" : "✓";
+    };
+
+    shuffleBtn.onclick = () => {
+      shuffle = !shuffle;
+      shuffleBtn.classList.toggle("active", shuffle);
+    };
+
+    loopBtn.onclick = () => {
+      loop = !loop;
+      audio.loop = loop;
+      loopBtn.classList.toggle("active", loop);
+      localStorage.setItem("gotpaid_loop", loop ? "1" : "0");
+    };
+
+    audio.playbackRate = speeds[speedIdx];
+    speedBtn.textContent = speeds[speedIdx] + "x";
+    speedBtn.onclick = () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audio.playbackRate = speeds[speedIdx];
+      speedBtn.textContent = speeds[speedIdx] + "x";
+      localStorage.setItem("gotpaid_speed_idx", String(speedIdx));
+    };
+
+    const rawVol = localStorage.getItem("gotpaid_vol");
+    const savedVol = rawVol === null ? 1 : Number(rawVol);
+    if (Number.isFinite(savedVol) && savedVol > 0 && savedVol <= 1) {
+      vol.value = savedVol;
+      audio.volume = savedVol;
+    } else {
+      vol.value = 1;
+      audio.volume = 1;
+    }
+
+    vol.oninput = () => {
+      const v = Number(vol.value);
+      audio.muted = v === 0;
+      audio.volume = v;
+      localStorage.setItem("gotpaid_vol", String(v));
+    };
+
+    search.oninput = renderList;
+    audio.loop = loop;
+    loopBtn.classList.toggle("active", loop);
+
+    audio.onloadedmetadata = () => {
+      seek.max = audio.duration || 100;
+      durEl.textContent = fmt(audio.duration);
+    };
+
+    audio.ontimeupdate = () => {
+      if (!audio.seeking) seek.value = audio.currentTime;
+      curEl.textContent = fmt(audio.currentTime);
+    };
+
+    seek.oninput = () => {
+      audio.currentTime = Number(seek.value);
+      curEl.textContent = fmt(audio.currentTime);
+    };
+        audio.onplay = () => { playIcon.textContent = "❚❚"; };
+    audio.onpause = () => { playIcon.textContent = "▶"; };
+    audio.onended = () => { if (!loop) loadTrack(nextIndex(), true); };
+    audio.onerror = () => { errEl.textContent = "Missing or unreadable file: " + tracks[idx].src; };
+
+    loadTrack(0, false);
+  </script>
+</body>
+</html>
